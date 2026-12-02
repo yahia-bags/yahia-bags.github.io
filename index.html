@@ -23,7 +23,8 @@ body { background: #fff; }
 .yh-nav em { font-style: normal; font-size: 11px; opacity: 0.8; }
 .yh-nav.is-on { color: #b8903a; }
 .yh-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
-.yh-tile { padding: 0; cursor: zoom-in; display: block; margin: 0; border: 1px solid #eee8da; border-radius: 12px; overflow: hidden; background: #fff; aspect-ratio: 1 / 1; }
+.yh-tile { padding: 0; cursor: zoom-in; display: block; margin: 0; border: 1px solid #eee8da; border-radius: 12px; overflow: hidden; background: #fff; aspect-ratio: 1 / 1; position: relative; }
+.yh-num { position: absolute; top: 8px; inset-inline-start: 8px; min-width: 28px; height: 28px; padding: 0 6px; display: grid; place-items: center; background: rgba(255,255,255,.94); border: 1px solid #e6e1d6; border-radius: 999px; color: #1b1b1b; font: 700 14px/1 sans-serif; box-shadow: 0 1px 4px rgba(0,0,0,.12); }
 .yh-tile img { width: 100%; height: 100%; object-fit: contain; display: block; }
 @media (min-width: 700px) { .yh-grid { grid-template-columns: repeat(3, 1fr); } }
 .yh-factory { margin-top: 12px; padding: 10px 14px; border-left: 0; border-right: 3px solid #c9a24d; text-align: end; border-inline-start: 0; xborder: 3px solid #c9a24d; background: #faf6ec; display: flex; flex-direction: column; gap: 2px; }
@@ -74,9 +75,10 @@ body { background: #fff; }
 <div class="yh-lb" id="lb"><button class="x">&#10005;</button><button class="p">&#8249;</button><button class="n">&#8250;</button><img alt=""><div class="c"></div></div>
 <script>
 // To add photos: put the file next to index.html and add its name + alt text to this list.
+// Numbers on the tiles follow this list's order; new photos go at the end and get the next number.
 var P=[["image-e6773c82.jpg","Black backpack, front view"],["image-4f37d762.jpg","Black backpack, back view"],["image-8eb36901.jpg","Black backpack, side view"],["image-6e058586.jpg","Black backpack, other side"],["image-192bd5cd.jpg","Black cosmetic case"],["image-ef9aa3ff.jpg","Black crossbody sling bag"],["image-a6f5df67.jpg","Grey tactical backpack"],["image-81d495c8.jpg","Black everyday backpack, front view"],["image-d0395e93.jpg","Black everyday backpack, side view"],["image-71bdc2d0.jpg","Black everyday backpack, back view"],["image-3f46f058.jpg","Black bottle holder with strap"],["image-1594516b.jpg","Black travel shoulder bag"],["image-36d21798.jpg","Pink quilted backpack, front view"],["image-9e49f060.jpg","Pink quilted backpack, back view"],["image-01f6d1e8.jpg","Pink bag, interior"],["image-94647e9f.jpg","Pink bag, insulated interior"]];
 var $=function(i){return document.getElementById(i)},g=$("g"),lb=$("lb"),im=lb.querySelector("img"),cur=0;
-P.forEach(function(p,i){var b=document.createElement("button");b.className="yh-tile";b.setAttribute("aria-label",p[1]);b.innerHTML='<img loading="lazy" src="'+p[0]+'" alt="'+p[1]+'">';b.onclick=function(){show(i)};g.appendChild(b)});
+P.forEach(function(p,i){var b=document.createElement("button");b.className="yh-tile";b.setAttribute("aria-label",p[1]);b.innerHTML='<img loading="lazy" src="'+p[0]+'" alt="'+p[1]+'"><span class="yh-num" aria-hidden="true">'+(i+1)+'</span>';b.onclick=function(){show(i)};g.appendChild(b)});
 function show(i){cur=(i+P.length)%P.length;im.src=""+P[cur][0];im.alt=P[cur][1];lb.querySelector(".c").textContent=(cur+1)+" of "+P.length;lb.classList.add("on")}
 lb.querySelector(".x").onclick=function(){lb.classList.remove("on")};lb.querySelector(".p").onclick=function(){show(cur-1)};lb.querySelector(".n").onclick=function(){show(cur+1)};
 lb.onclick=function(e){if(e.target===lb)lb.classList.remove("on")};
